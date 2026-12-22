@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ai-boilerplate — one-command AI workstation setup</title>
+  <meta name="description" content="One-command bootstrap for an AI development workstation on Ubuntu or RHEL 10 (Rocky/Alma).">
+  <style>
+    :root { --bg:#0f1115; --fg:#e6e6e6; --muted:#9aa3ad; --card:#171a21; --border:#2a2f3a; --accent:#f6821f; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    main { max-width:760px; margin:0 auto; padding:3.5rem 1.25rem 2rem; }
+    h1 { font-size:2rem; margin:0 0 .25rem; }
+    h1 span { color:var(--accent); }
+    .sub { color:var(--muted); margin:0 0 2rem; }
+    .cmd { display:flex; align-items:center; gap:.75rem; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:.9rem 1rem; }
+    .cmd code { flex:1; font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-x:auto; white-space:nowrap; }
+    .cmd code::before { content:"$ "; color:var(--muted); }
+    button { background:var(--accent); color:#111; border:0; border-radius:7px; padding:.45rem .9rem; font-weight:600; cursor:pointer; }
+    button:active { transform:translateY(1px); }
+    .note { color:var(--muted); font-size:.9rem; margin:.6rem 0 2.25rem; }
+    h2 { font-size:1.1rem; margin:2rem 0 .75rem; }
+    ul { padding-left:1.1rem; margin:0; }
+    li { margin:.25rem 0; }
+    li b { color:#fff; }
+    .links { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2.25rem; }
+    .links a { color:var(--fg); text-decoration:none; border:1px solid var(--border); border-radius:8px; padding:.5rem .9rem; }
+    .links a:hover { border-color:var(--accent); }
+    footer { color:var(--muted); font-size:.85rem; margin-top:3rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>ai-<span>boilerplate</span></h1>
+  <p class="sub">One-command bootstrap for an AI development workstation on <b>Ubuntu</b> or <b>RHEL 10</b> (Rocky 10 / Alma 10).</p>
+
+  <div class="cmd">
+    <code id="oneliner">curl -fsSL https://ai.salamahsystems.com/install.sh | bash</code>
+    <button id="copy" type="button">Copy</button>
+  </div>
+  <p class="note">The installer asks Y/n for each major component, then prints next steps. Review it first: <a href="/install.sh" style="color:var(--accent)">install.sh</a>.</p>
+
+  <h2>What it installs</h2>
+  <ul>
+    <li><b>Tailscale</b> — mesh VPN to reach the box from anywhere</li>
+    <li><b>Claude Code</b> — with rtk, caveman and codex-plugin-cc plugins, plus Waza and Kami skills</li>
+    <li><b>Codex CLI</b>, <b>Gemini CLI</b>, <b>OpenCode</b> — additional AI coding agents</li>
+    <li><b>Leaf</b> — terminal markdown reader</li>
+    <li><b>Node.js 22 LTS</b> — installed automatically when needed</li>
+  </ul>
+
+  <div class="links">
+    <a href="/install.sh">install.sh</a>
+    <a href="/README.md">README</a>
+    <a href="https://github.com/affanzbasalamah/ai-boilerplate">GitHub</a>
+  </div>
+
+  <footer>salamahsystems.com</footer>
+</main>
+<script>
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    const t = document.getElementById("oneliner").textContent;
+    try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; }
+    catch { e.target.textContent = "Select & copy"; }
+    setTimeout(() => (e.target.textContent = "Copy"), 1500);
+  });
+</script>
+</body>
+</html>
